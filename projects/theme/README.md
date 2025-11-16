@@ -101,7 +101,7 @@ body {
 Add this **inline** script to your `index.html` `<head>`:
 ```html
 <script>
-(function(){'use strict';try{var t=localStorage.getItem('theme')||'system',e=t==='system'?window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light':t==='light'||t==='dark'?t:'light',n=document.documentElement;if(n){n.classList.remove('light','dark'),e==='dark'?(n.classList.add('dark'),n.setAttribute('data-theme','dark')):(n.classList.remove('dark'),n.removeAttribute('data-theme')),n.style.colorScheme=e}}catch(e){try{var n=document.documentElement;n&&(n.classList.remove('light','dark'),n.removeAttribute('data-theme'),n.style.colorScheme='light')}catch(e){}}})();
+(function(){"use strict";try{var t=localStorage.getItem("theme")||"system",e=t==="system"?window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light":t==="light"||t==="dark"?t:"light",n=document.documentElement;n&&(n.classList.remove("light","dark"),e==="dark"?(n.classList.add("dark"),n.setAttribute("data-theme","dark")):(n.classList.add("light"),n.setAttribute("data-theme","light")),n.style.colorScheme=e)}catch(t){try{var n=document.documentElement;n&&(n.classList.remove("light","dark"),n.classList.add("light"),n.setAttribute("data-theme","light"),n.style.colorScheme="light")}catch(t){}}})();
 </script>
 ```
 **Why inline?** Angular does not provide a way to inject scripts into the HTML `<head>` at build time. For true FOUC prevention, the script must run immediately as the HTML is parsed—before any content is rendered. External scripts or Angular providers/services run too late to prevent a flash. This is why the script must be copied directly into your `index.html` head.

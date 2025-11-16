@@ -40,7 +40,7 @@ export class ThemeDomManager implements DomManager {
       if (theme === 'dark') {
         element.setAttribute('data-theme', 'dark');
       } else {
-        element.removeAttribute('data-theme');
+        element.setAttribute('data-theme', 'light');
       }
     } catch (error) {
       console.warn('Failed to apply attribute theme:', error);
