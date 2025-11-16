@@ -82,7 +82,7 @@
   
   <!-- Flash Prevention - Prevents FOUC in all browsers -->
   <script>
-  (function(){'use strict';try{var t=localStorage.getItem('theme')||'system',e=t==='system'?window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light':t==='light'||t==='dark'?t:'light',n=document.documentElement;if(n){n.classList.remove('light','dark'),e==='dark'?(n.classList.add('dark'),n.setAttribute('data-theme','dark')):(n.classList.remove('dark'),n.removeAttribute('data-theme')),n.style.colorScheme=e}}catch(e){try{var n=document.documentElement;n&&(n.classList.remove('light','dark'),n.removeAttribute('data-theme'),n.style.colorScheme='light')}catch(e){}}})();
+  (function(){"use strict";try{var t=localStorage.getItem("theme")||"system",e=t==="system"?window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light":t==="light"||t==="dark"?t:"light",n=document.documentElement;n&&(n.classList.remove("light","dark"),e==="dark"?(n.classList.add("dark"),n.setAttribute("data-theme","dark")):(n.classList.add("light"),n.setAttribute("data-theme","light")),n.style.colorScheme=e)}catch(t){try{var n=document.documentElement;n&&(n.classList.remove("light","dark"),n.classList.add("light"),n.setAttribute("data-theme","light"),n.style.colorScheme="light")}catch(t){}}})();
   </script>
 </head>
 
